@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  com.cockpitai.daily-6pm.plist
+  ================================
+  Evening cron: full daily_process.py + regression gate + "catch me up" query.
+
+  Runs at 6:00 PM every day. The --ask-evening flag triggers a focused
+  "top trends in the last 12 hours" digest via catchup.py --ask, which is
+  the UX the user described as "catch me up on local models in the last
+  48h". Output goes to xai/cron/evening-ask.html.
+
+  Install:   cp this file to ~/Library/LaunchAgents/
+             launchctl load ~/Library/LaunchAgents/com.cockpitai.daily-6pm.plist
+
+  Uninstall: launchctl unload ~/Library/LaunchAgents/com.cockpitai.daily-6pm.plist
+             rm ~/Library/LaunchAgents/com.cockpitai.daily-6pm.plist
+
+  Test:      launchctl start com.cockpitai.daily-6pm
+             (or run manually: xai/cron/run_daily.sh --ask-evening)
+
+  Logs:      xai/cron/cron.log
+             xai/cron/launchd-stdout-6pm.log (launchd-level)
+             xai/cron/launchd-stderr-6pm.log (launchd-level)
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.cockpitai.daily-6pm</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string><repo>/cron/run_daily.sh</string>
+        <string>--ask-evening</string>
+        <string>--trending-all</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>18</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string><repo>/cron/launchd-stdout-6pm.log</string>
+
+    <key>StandardErrorPath</key>
+    <string><repo>/cron/launchd-stderr-6pm.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>

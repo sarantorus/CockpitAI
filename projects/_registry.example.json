@@ -1,0 +1,36 @@
+{
+  "projects": {
+    "myproject": {
+      "name": "myproject",
+      "path": "~/myproject",
+      "purpose": "Describe what this project is for \u2014 the assessor uses this to judge fit.",
+      "stack": [
+        "python"
+      ],
+      "domains": [
+        "example"
+      ],
+      "languages": [
+        "py"
+      ],
+      "keywords": [
+        "example",
+        "replace-me"
+      ],
+      "current_needs": [
+        "state a real current goal"
+      ],
+      "non_goals": [
+        "things this project is explicitly NOT for"
+      ],
+      "has_ui": false,
+      "has_agents": false,
+      "has_skills": false,
+      "has_loops": false,
+      "has_tests": false,
+      "has_orchestrator": false,
+      "owner_edited": true,
+      "last_active": ""
+    }
+  }
+}

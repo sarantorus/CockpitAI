@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "checks": {
+    "compile": [],
+    "lint": [],
+    "auto_loop": [],
+    "selector": [],
+    "design_docs": [],
+    "required_docs": [],
+    "scaffolds": [],
+    "benchmarks": [],
+    "data_health": [],
+    "trends": [],
+    "skips": [],
+    "drafts": [],
+    "safety_scan": [],
+    "not_mac_fit": [],
+    "extract_media": [],
+    "subreddit_ingest": [],
+    "assess_routing": [],
+    "reddit_bridge": [],
+    "prefilter": [],
+    "catchup_ask": [],
+    "scaffold_artifacts": [],
+    "launch_project": [],
+    "feedback_loop": []
+  },
+  "lint_stats": {
+    "total_pages": 0,
+    "by_bucket": {
+      "knowledge": 0,
+      "implementation": 0,
+      "must_try": 0,
+      "tasks": 0
+    },
+    "high_confidence": 0,
+    "low_confidence": 0
+  },
+  "soft_lint": {
+    "low_confidence": 0,
+    "pending_wikilinks": 0,
+    "data_health_issues": 3
+  },
+  "timestamp": "2026-07-17T10:25:38.162681"
+}

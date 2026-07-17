@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv*/
+.env
+.xai_user_state.json
+.codegraph/
+
+# ── Personal vault data — NEVER commit ───────────────────────────────────────
+# The loop fills these as you use it. Only the empty seed files (un-ignored
+# below) ship, so a fresh clone boots + passes the gate.
+knowledge/*.json
+knowledge/*.md
+knowledge/_quizzes/
+must_try/*.md
+implementation/*/
+tasks/*.json
+tasks/*.md
+checkins/*.json
+checkins/digest-*.md
+projects/_registry.json
+projects/_launches.json
+projects/*/profile.md
+projects/*/memory.md
+raw/assets/*
+catchup_archive/
+docs/prds/*.md
+docs/designs/*.md
+docs/planning/*.md
+docs/tasks/*.md
+docs/prompts/*.md
+log.md
+log-*.md
+CHANGELOG.md
+
+# ── Ship these: empty seeds + rendered stubs (template starting state) ────────
+!knowledge/_scored_bookmarks.json
+!knowledge/_trends.json
+!knowledge/_assessments.json
+!knowledge/_benchmarks.json
+!knowledge/_skips.json
+!knowledge/_llm_usage.json
+!knowledge/_check_cache.json
+!knowledge/trends.md
+!knowledge/skips.md
+!knowledge/leaderboard.md
+!tasks/_tasks.json
+!tasks/_rerank.json
+!checkins/_checkins.json
+!projects/_registry.example.json
+!**/.gitkeep

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xAI Cockpit — Dim</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="mesh"></div>
+<div class="grain"></div>
+
+<div class="app" id="app">
+  <div class="brand">
+    <div class="mark">x</div>
+    <div>
+      <div class="t1">xAI vault</div>
+      <div class="t2">Cockpit</div>
+    </div>
+  </div>
+
+  <div class="top">
+    <button class="search" onclick="openPalette()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Search tasks, pages, trends…</span>
+      <span class="kbd">⌘K</span>
+    </button>
+    <div class="spacer"></div>
+    <button class="pill good" id="gatePill"><span class="dot"></span><span>Gate green</span></button>
+    <button class="pill" id="runPill"><span>◷</span><span id="runTime">—</span></button>
+    <span class="pill"><span>🔒</span>Read-only</span>
+  </div>
+
+  <nav class="nav" id="nav"></nav>
+  <main class="list-col" id="list"></main>
+  <aside class="reader" id="reader"></aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

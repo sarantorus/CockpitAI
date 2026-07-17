@@ -1,0 +1,4 @@
+# CockpitAI has almost no third-party dependencies — the pipeline is stdlib.
+PyYAML>=6.0
+# LLM backend is the `claude` CLI (Claude subscription) by default; no SDK needed.
+# To use OpenRouter instead, set XAI_LLM_BACKEND=openrouter in .env (stdlib urllib).

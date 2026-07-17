@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  com.cockpitai.daily-7am.plist
+  ================================
+  Morning cron: full daily_process.py + regression gate.
+  Runs at 7:00 AM every day.
+
+  Install:   cp this file to ~/Library/LaunchAgents/
+             launchctl load ~/Library/LaunchAgents/com.cockpitai.daily-7am.plist
+
+  Uninstall: launchctl unload ~/Library/LaunchAgents/com.cockpitai.daily-7am.plist
+             rm ~/Library/LaunchAgents/com.cockpitai.daily-7am.plist
+
+  Test:      launchctl start com.cockpitai.daily-7am
+             (run-once via run_daily.sh without the launchd wrapper)
+
+  Logs:      xai/cron/cron.log
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.cockpitai.daily-7am</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string><repo>/cron/run_daily.sh</string>
+        <string>--trending-all</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string><repo>/cron/launchd-stdout-7am.log</string>
+
+    <key>StandardErrorPath</key>
+    <string><repo>/cron/launchd-stderr-7am.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>
