@@ -25,7 +25,7 @@ jobs:
       security-events: write   # required to upload results to the Security tab
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
