@@ -1,0 +1,41 @@
+name: CodeQL
+
+# Backs the "not prone to injection" claim with evidence instead of assertion.
+# The ingest layer parses content the operator did not write, so the sinks that
+# matter here are path traversal, subprocess, and deserialization.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly: the rule set moves even when the code does not.
+    - cron: '27 4 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      security-events: write   # required to upload results to the Security tab
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: python
+          # security-extended adds the lower-precision rules; on a stdlib-only
+          # codebase the extra noise is affordable and the recall is worth it.
+          queries: security-extended
+
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:python

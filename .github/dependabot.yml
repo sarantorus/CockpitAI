@@ -1,0 +1,21 @@
+version: 2
+
+updates:
+  # Direct deps are one package (PyYAML), so the volume here is ~zero and the
+  # value is entirely in the CVE case: a yaml parser is exactly the dependency
+  # you want patched the week it breaks, since ingest feeds it untrusted content.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  # Actions are pinned by tag, which is a moving reference — a compromised
+  # upstream action runs with this workflow's token. Dependabot is what keeps
+  # the tags current; pinning to SHAs is the stronger move if the PR noise is
+  # acceptable.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
